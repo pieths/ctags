@@ -373,6 +373,7 @@ tagEntryInfo * cxxRefTagBegin(unsigned int uKind, int iRole, CXXToken * pToken)
 		);
 
 	updateTagLine (&g_oCXXTag, pToken->iLineNumber, pToken->oFilePosition);
+	g_oCXXTag.column = pToken->iColumn;
 	g_oCXXTag.isFileScope = false;
 
 	if(!cxxScopeIsGlobal())

@@ -204,6 +204,7 @@ extern cppMacroTokens *cppExpandMacro (cppMacroInfo * macro, const ptrArray *arg
 extern vString *cppExpandMacroAsNewString (cppMacroInfo * macro, const ptrArray *args);
 
 extern unsigned long cppGetInputLineNumber (void);
+extern unsigned long cppGetInputColumnNumber (void);
 extern MIOPos cppGetInputFilePosition (void);
 
 #ifdef DEBUG

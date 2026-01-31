@@ -1298,6 +1298,7 @@ bool cxxParserParseNextToken(void)
 
 	// This must be done after getting char from input
 	t->iLineNumber = cppGetInputLineNumber();
+	t->iColumn = cppGetInputColumnNumber();
 	t->oFilePosition = cppGetInputFilePosition();
 
 	if(g_cxx.iChar == EOF)

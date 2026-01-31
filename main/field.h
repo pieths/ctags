@@ -65,8 +65,9 @@ typedef enum eFieldType { /* extension field content control */
 	FIELD_END_LINE,
 	FIELD_EPOCH,
 	FIELD_NTH,
+	FIELD_COLUMN,
 
-	FIELD_BUILTIN_LAST = FIELD_NTH,
+	FIELD_BUILTIN_LAST = FIELD_COLUMN,
 } fieldType ;
 
 #define fieldDataTypeFlags "sib" /* used in --list-fields */

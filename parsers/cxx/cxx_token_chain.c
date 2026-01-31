@@ -462,6 +462,7 @@ static CXXToken * cxxTokenCreatePlaceholder(CXXToken * pToken)
 	CXXToken * pPlaceholder = cxxTokenCreate();
 
 	pPlaceholder->iLineNumber = pToken->iLineNumber;
+	pPlaceholder->iColumn = pToken->iColumn;
 	pPlaceholder->oFilePosition = pToken->oFilePosition;
 	pPlaceholder->eType = CXXTokenTypeUnknown;
 
@@ -538,6 +539,7 @@ CXXToken * cxxTokenChainCondenseIntoToken(CXXTokenChain * tc,unsigned int uFlags
 
 	pCondensed->eType = CXXTokenTypeUnknown;
 	pCondensed->iLineNumber = t->iLineNumber;
+	pCondensed->iColumn = t->iColumn;
 	pCondensed->oFilePosition = t->oFilePosition;
 
 	while(t)
@@ -1027,6 +1029,7 @@ CXXToken * cxxTokenChainExtractRange(
 
 	CXXToken * pRet = cxxTokenCreate();
 	pRet->iLineNumber = pToken->iLineNumber;
+	pRet->iColumn = pToken->iColumn;
 	pRet->oFilePosition = pToken->oFilePosition;
 	pRet->eType = pToken->eType;
 
@@ -1081,6 +1084,7 @@ CXXToken * cxxTokenChainExtractRangeFilterTypeName(
 	// Got at least one non-excluded keyword
 	CXXToken * pRet = cxxTokenCreate();
 	pRet->iLineNumber = pToken->iLineNumber;
+	pRet->iColumn = pToken->iColumn;
 	pRet->oFilePosition = pToken->oFilePosition;
 	pRet->eType = pToken->eType;
 
@@ -1146,6 +1150,7 @@ CXXToken * cxxTokenChainExtractIndexRange(
 
 	CXXToken * pRet = cxxTokenCreate();
 	pRet->iLineNumber = pToken->iLineNumber;
+	pRet->iColumn = pToken->iColumn;
 	pRet->oFilePosition = pToken->oFilePosition;
 	pRet->eType = pToken->eType;
 

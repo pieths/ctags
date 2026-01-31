@@ -2076,6 +2076,7 @@ static void initTagEntryFull (tagEntryInfo *const e, const char *const name,
 	memset (e, 0, sizeof (tagEntryInfo));
 	e->lineNumberEntry = (bool) (Option.locate == EX_LINENUM);
 	e->lineNumber      = lineNumber;
+	e->column          = 0;
 	e->boundaryInfo    = getAreaBoundaryInfo (lineNumber);
 	e->langType        = langType_;
 	e->filePosition    = filePosition;

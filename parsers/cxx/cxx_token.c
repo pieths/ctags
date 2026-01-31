@@ -128,6 +128,7 @@ CXXToken * cxxTokenCopy(CXXToken * pToken)
 {
 	CXXToken * pRetToken = cxxTokenCreate();
 	pRetToken->iLineNumber = pToken->iLineNumber;
+	pRetToken->iColumn = pToken->iColumn;
 	pRetToken->oFilePosition = pToken->oFilePosition;
 	pRetToken->eType = pToken->eType;
 	pRetToken->eKeyword = pToken->eKeyword;
@@ -173,6 +174,7 @@ CXXToken * cxxTokenCreateKeyword(int iLineNumber,MIOPos oFilePosition,CXXKeyword
 {
 	CXXToken * pToken = cxxTokenCreate();
 	pToken->iLineNumber = iLineNumber;
+	pToken->iColumn = 0;
 	pToken->oFilePosition = oFilePosition;
 	pToken->eType = CXXTokenTypeKeyword;
 	pToken->eKeyword = eKeyword;
@@ -191,6 +193,7 @@ CXXToken * cxxTokenCreateAnonymousIdentifier(unsigned int uTagKind, const char *
 	t->eType = CXXTokenTypeIdentifier;
 	t->bFollowedBySpace = true;
 	t->iLineNumber = cppGetInputLineNumber();
+	t->iColumn = 0;
 	t->oFilePosition = cppGetInputFilePosition();
 
 	return t;

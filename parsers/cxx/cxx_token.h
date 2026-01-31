@@ -77,6 +77,7 @@ typedef struct _CXXToken
 	unsigned int bInternalScopeExported: 1;
 
 	int iLineNumber;
+	int iColumn;
 	MIOPos oFilePosition;
 
 	struct _CXXToken * pNext;

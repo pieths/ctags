@@ -86,6 +86,7 @@ struct sTagEntryInfo {
 
 	unsigned long lineNumber;     /* line number of tag;
 									 use updateTagLine() for updating this member. */
+	unsigned long column;         /* column number of tag */
 	const char* pattern;	      /* pattern for locating input line
 				       * (may be NULL if not present) *//*  */
 	MIOPos      filePosition;     /* file position of line containing tag */

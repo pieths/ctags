@@ -776,6 +776,14 @@ extern unsigned long cppGetInputLineNumber (void)
 	return getInputLineNumber();
 }
 
+extern unsigned long cppGetInputColumnNumber (void)
+{
+	long column = getInputColumnNumber();
+	if (Cpp.ungetBuffer)
+		column = column - Cpp.ungetBuffer->dataSize;
+	return column;
+}
+
 extern MIOPos cppGetInputFilePosition (void)
 {
 	if (Cpp.ungetBuffer)

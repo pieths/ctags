@@ -69,6 +69,7 @@ static const char *renderFieldScopeKindName(const tagEntryInfo *const tag, const
 static const char *renderFieldEnd (const tagEntryInfo *const tag, const char *value, vString* b);
 static const char *renderFieldEpoch (const tagEntryInfo *const tag, const char *value, vString* b);
 static const char *renderFieldNth (const tagEntryInfo *const tag, const char *value, vString* b);
+static const char *renderFieldColumn (const tagEntryInfo *const tag, const char *value, vString* b);
 
 static bool doesContainAnyCharInName (const tagEntryInfo *const tag, const char *value, const char *chars);
 static bool doesContainAnyCharInInput (const tagEntryInfo *const tag, const char*value, const char *chars);
@@ -461,6 +462,17 @@ static fieldDefinition fieldDefinitionsUniversal [] = {
 		.renderNoEscaping	= NULL,
 		.doesContainAnyChar = NULL,
 		.isValueAvailable	= isNthAvailable,
+		.dataType			= FIELDTYPE_INTEGER,
+	},
+	[FIELD_COLUMN - FIELDS_UCTAGS_START] = {
+		.letter				= 'c',
+		.name				= "column",
+		.description		= "Column number of tag definition",
+		.enabled			= false,
+		.render				= renderFieldColumn,
+		.renderNoEscaping	= NULL,
+		.doesContainAnyChar = NULL,
+		.isValueAvailable	= NULL,
 		.dataType			= FIELDTYPE_INTEGER,
 	},
 };
@@ -1169,6 +1181,21 @@ static const char *renderFieldNth (const tagEntryInfo *const tag,
 	else
 		return NULL;
 #undef buf_len
+}
+
+static const char *renderFieldColumn (const tagEntryInfo *const tag,
+				      const char *value CTAGS_ATTR_UNUSED,
+				      vString* b)
+{
+	static char buf[32];
+
+	if (tag->column > 0)
+	{
+		snprintf (buf, sizeof(buf), "%lu", tag->column);
+		return renderAsIs (b, buf);
+	}
+	else
+		return NULL;
 }
 
 static bool isTyperefFieldAvailable (const tagEntryInfo *const tag, const fieldDefinition *fdef CTAGS_ATTR_UNUSED)

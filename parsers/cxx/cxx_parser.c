@@ -112,6 +112,7 @@ bool cxxParserParseAndCondenseCurrentSubchain(
 	CXXToken * pChainToken = cxxTokenCreate();
 
 	pChainToken->iLineNumber = pInitial->iLineNumber;
+	pChainToken->iColumn = pInitial->iColumn;
 	pChainToken->oFilePosition = pInitial->oFilePosition;
 	// see the declaration of CXXTokenType enum.
 	// Shifting by 8 gives the corresponding chain marker
@@ -153,6 +154,7 @@ bool cxxParserParseAndCondenseCurrentSubchain(
 		// Fake the terminator
 		CXXToken * pFakeLast = cxxTokenCreate();
 		pFakeLast->iLineNumber = pChainToken->iLineNumber;
+		pFakeLast->iColumn = pChainToken->iColumn;
 		pFakeLast->oFilePosition = pChainToken->oFilePosition;
 		switch(eTermType)
 		{
