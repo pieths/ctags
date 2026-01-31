@@ -45,10 +45,10 @@
 #else
 # define PROGRAM_VERSION "6.2.0"
 #endif
-#define PROGRAM_NAME      "Universal Ctags"
-#define PROGRAM_URL       "https://ctags.io/"
+#define PROGRAM_NAME      "Universal Ctags (pieths fork)"
+#define PROGRAM_URL       "https://github.com/pieths/ctags"
 #define PROGRAM_COPYRIGHT "Copyright (C) 2015-2025"
-#define AUTHOR_NAME       "Universal Ctags Team"
+#define AUTHOR_NAME       "pieths + Universal Ctags Team"
 
 /* The concept of CURRENT and AGE is taken from libtool.
  * However, we deleted REVISION in libtool when importing
