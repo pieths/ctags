@@ -13,8 +13,8 @@ include source.mak
 COMMON_DEFINES =
 DEFINES = $(COMMON_DEFINES) -DHAVE_REPOINFO_H -DHAVE_PACKCC
 INCLUDES = -I. -Ignulib -Imain -Iparsers -Ilibreadtags -Idsl
-OPT = /O2 /WX /Zc:preprocessor
-LOPT = /FORCE:MULTIPLE
+OPT = /O2 /Oi /Ot /GL /WX /Zc:preprocessor
+LOPT = /LTCG /FORCE:MULTIPLE
 PACKCC = packcc.exe
 GNULIB_OBJS = $(MVC_GNULIB_SRCS:.c=.obj)
 WIN32_OBJS = $(WIN32_SRCS:.c=.obj)
@@ -34,6 +34,12 @@ UTILTEST_OBJS = $(UTILTEST_SRCS:.c=.obj)
 DEFINES = $(DEFINES) -DHAVE_ICONV
 LIBS = $(LIBS) /libpath:$(ICONV_DIR)/lib iconv.lib
 INCLUDES = $(INCLUDES) -I$(ICONV_DIR)/include
+!endif
+
+!if "$(WITH_JANSSON)" == "yes"
+DEFINES = $(DEFINES) -DHAVE_JANSSON
+LIBS = $(LIBS) /libpath:$(JANSSON_LIB_DIR) jansson.lib
+INCLUDES = $(INCLUDES) -I$(JANSSON_INCLUDE_DIR)
 !endif
 
 !ifdef DEBUG
