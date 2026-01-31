@@ -85,7 +85,9 @@ PDBFLAG =
 {gnulib\malloc}.c{gnulib\malloc}.obj::
 	$(CC) $(OPT) $(DEFINES) $(INCLUDES) /Fognulib\malloc\ /c $<
 
-all: copy_gnulib_heads $(PACKCC) ctags.exe readtags.exe optscript.exe utiltest.exe
+VERIFY_TAG_COLUMNS_OBJS = extra-cmds\verify_tag_columns.obj
+
+all: copy_gnulib_heads $(PACKCC) ctags.exe readtags.exe optscript.exe utiltest.exe verify_tag_columns.exe
 
 ctags: ctags.exe
 
@@ -100,6 +102,12 @@ optscript.exe: $(ALL_LIB_OBJS) $(OPTSCRIPT_OBJS) $(ALL_LIB_HEADS) $(OPTSCRIPT_DS
 
 utiltest.exe: $(UTIL_OBJS) $(UTIL_HEADS) $(UTILTEST_OBJS) $(UTILTEST_HEADS) $(WIN32_HEADS)
 	$(CC) $(OPT) /Fe$@ $(UTIL_OBJS) $(UTILTEST_OBJS) $(WIN32_OBJS) /link setargv.obj $(LOPT)
+
+verify_tag_columns.exe: $(VERIFY_TAG_COLUMNS_OBJS)
+	$(CC) $(OPT) /Fe$@ $(VERIFY_TAG_COLUMNS_OBJS) /link setargv.obj $(LOPT) $(LIBS) $(PDBFLAG)
+
+extra-cmds\verify_tag_columns.obj: extra-cmds\verify_tag_columns.cpp
+	$(CC) $(OPT) $(DEFINES) $(INCLUDES) /std:c++20 /EHsc /Foextra-cmds\ /c extra-cmds\verify_tag_columns.cpp
 
 $(PACKCC_OBJ): $(PACKCC_SRC)
 	$(CC) /c $(OPT) /Fo$@ $(INCLUDES) $(COMMON_DEFINES) $(PACKCC_SRC)
@@ -121,6 +129,6 @@ copy_gnulib_heads:
 
 clean:
 	- del *.obj main\*.obj optlib\*.obj parsers\*.obj parsers\cxx\*.obj gnulib\*.obj misc\packcc\*.obj peg\*.obj extra-cmds\*.obj libreadtags\*.obj dsl\*.obj win32\mkstemp\*.obj win32\*.res main\repoinfo.h
-	- del ctags.exe readtags.exe optscript.exe $(PACKCC)
+	- del ctags.exe readtags.exe optscript.exe utiltest.exe verify_tag_columns.exe $(PACKCC)
 	- del tags
 	- del config.h gnulib\langinfo.h gnulib\fnmatch.h gnulib\*.obj gnulib\malloc\*.obj
