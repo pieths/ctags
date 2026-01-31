@@ -174,7 +174,7 @@ static fieldDefinition g_aCXXCPPFields [] = {
 		.enabled = false
 	},
 	{
-		.name = "name",
+		.name = "aliasedName",
 		.description = "aliased names",
 		.enabled = true
 	},
